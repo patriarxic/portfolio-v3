@@ -52,6 +52,7 @@ export function parseProject(raw: string, file: string): Project {
     categories: categories(file, data.categories),
     stack: strList(file, 'stack', data.stack),
     links: { live: links.live === undefined ? undefined : str(file, 'links.live', links.live) },
+    featured: data.featured === true,
     body: marked.parse(match[2].trim(), { async: false, gfm: true }),
   }
 }

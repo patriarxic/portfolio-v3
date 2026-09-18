@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { animate, motion, useMotionValue, useReducedMotion } from 'motion/react'
+import Clock from './Clock'
 import type { DragBounds, Spot } from './Floppy'
 
 /** The only place identity lives. Edit these three lines, not an about page. */
 const ME = {
   name: 'Fotis',
   note: 'Design & front-end. Client work, tools and experiments — one desk.',
-  contact: 'fotis@forthought.gr',
+  contact: 'fotios.pechlivanis@gmail.com',
 }
 
 /** The sticky note competes with the disks for the top of the pile. */
@@ -62,6 +63,8 @@ export default function Desk({
         <b>{ME.name}</b>
         <span>Selected work</span>
       </div>
+
+      <Clock />
 
       <p className="hint">{isOpen ? 'Esc to put it back' : 'Drag the disks · click one to read'}</p>
     </div>

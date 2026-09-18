@@ -1,6 +1,6 @@
 ---
-title: Textures Atlas
-slug: textures-atlas
+title: That's a Scan
+slug: thats-a-scan
 year: 2026
 role: Design & build
 categories: [product, dev]

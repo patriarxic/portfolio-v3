@@ -22,17 +22,19 @@ const clamp = (value: number, min: number, max: number) => Math.min(Math.max(val
  * Disks vary in colour so a boxful reads as a collection, not a repeat. Fewer
  * skins than case studies on purpose — a real box has duplicates in it — but
  * enough that no two neighbours in the reading order come out the same colour.
+ * The colours are in index.css, under `[data-skin]`, with the rest of the
+ * palette; what is left here is only which mould the shell came out of.
  */
-const SKINS = [
-  { body: '#d6cab1', hi: '#e8dfca', lo: '#b5a687', accent: '#b4553e', finish: 'plastic' },
-  { body: '#32343a', hi: '#4b4e56', lo: '#1e2025', accent: '#5386ab', finish: 'dark' },
-  { body: '#b3bcc0', hi: '#d9e1e4', lo: '#8b969b', accent: '#4a6b4a', finish: 'smoke' },
-  { body: '#5d5480', hi: '#7b709f', lo: '#423b5e', accent: '#c8a55f', finish: 'plastic' },
-  { body: '#a9604a', hi: '#c27d63', lo: '#7f4433', accent: '#3c5f87', finish: 'plastic' },
-  { body: '#41655a', hi: '#5d8577', lo: '#2b463e', accent: '#d8b26a', finish: 'dark' },
-  { body: '#c9a24b', hi: '#ddbb6c', lo: '#9a7731', accent: '#3f4a63', finish: 'plastic' },
-  { body: '#dcd8cf', hi: '#f0ece3', lo: '#b6b1a6', accent: '#7a4a6b', finish: 'smoke' },
-]
+const FINISHES = [
+  'plastic',
+  'dark',
+  'smoke',
+  'dark',
+  'plastic',
+  'plastic',
+  'smoke',
+  'plastic',
+] as const
 
 type FloppyProps = {
   project: Project
@@ -62,7 +64,7 @@ export default function Floppy({
   onOpen,
   onFront,
 }: FloppyProps) {
-  const skin = SKINS[index % SKINS.length]
+  const skin = index % FINISHES.length
   const isOpen = state === 'open'
   const dimmed = state === 'dimmed'
   const reduce = useReducedMotion()
@@ -143,10 +145,11 @@ export default function Floppy({
   return (
     <motion.div
       className={`floppy${grabbed ? ' is-grabbed' : ''}${isOpen ? ' is-open' : ''}`}
-      data-finish={skin.finish}
+      data-skin={skin}
+      data-finish={FINISHES[skin]}
       role="button"
       tabIndex={0}
-      aria-label={`${project.title}, ${project.year}. Open case study.`}
+      aria-label={`${project.title}, ${project.year}.${project.featured ? " Featured." : ""} Open case study.`}
       aria-expanded={isOpen}
       style={{
         x,
@@ -157,10 +160,6 @@ export default function Floppy({
         '--disk-w': `${size.w}px`,
         '--disk-h': `${size.h}px`,
         '--disk-scale': size.w / BASE_DISK_W,
-        '--body': skin.body,
-        '--body-hi': skin.hi,
-        '--body-lo': skin.lo,
-        '--accent': skin.accent,
         '--label-tilt': `${(index % 2 === 0 ? -1 : 1) * (0.4 + (index % 3) * 0.25)}deg`,
       }}
       animate={{
@@ -207,6 +206,11 @@ export default function Floppy({
               {project.year}
             </span>
           </div>
+          {project.featured && (
+            <span className="floppy-star" aria-hidden="true">
+              <span>★</span>
+            </span>
+          )}
           <span className="floppy-notch" />
           <span className="floppy-arrow" />
           <span className="floppy-shutter" />

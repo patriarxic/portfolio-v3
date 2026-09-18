@@ -217,45 +217,78 @@ function useViewport() {
   return size
 }
 
-/** `#signal` -> `signal`, but only if that is really a project. */
-function slugFromHash(): string | null {
-  const raw = decodeURIComponent(window.location.hash.replace(/^#\/?/, '')).trim()
-  return projectBySlug.has(raw) ? raw : null
+/**
+ * Every case study has a real URL: `/projects/<slug>`, with the bare desk at
+ * the root. Deep links therefore need a host that serves index.html for unknown
+ * paths — see public/_redirects.
+ */
+const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '')
+const ROOT = `${BASE}/`
+const PREFIX = `${BASE}/projects/`
+
+/** `/projects/signal` -> `signal`, but only if that is really a project. */
+function slugFromPath(): string | null {
+  const path = decodeURIComponent(window.location.pathname)
+  if (!path.startsWith(PREFIX)) return null
+  const slug = path.slice(PREFIX.length).replace(/\/+$/, '').trim()
+  return projectBySlug.has(slug) ? slug : null
 }
+
+const urlFor = (slug: string | null) =>
+  (slug === null ? ROOT : PREFIX + slug) + window.location.search
+
+/**
+ * The desk used to live at `/#signal`. Old links still work: the hash is
+ * swapped for the path once, on boot, without leaving an entry behind. An
+ * address under /projects that names nothing falls back to the bare desk.
+ */
+function normaliseUrl() {
+  const hash = decodeURIComponent(window.location.hash.replace(/^#\/?/, '')).trim()
+  if (hash && projectBySlug.has(hash)) {
+    window.history.replaceState(null, '', urlFor(hash))
+    return
+  }
+  if (hash) {
+    window.history.replaceState(null, '', urlFor(slugFromPath()))
+    return
+  }
+  const path = decodeURIComponent(window.location.pathname)
+  if (path !== ROOT && slugFromPath() === null) {
+    window.history.replaceState(null, '', urlFor(null))
+  }
+}
+
+normaliseUrl()
 
 export default function App() {
   const { w, h } = useViewport()
   const layout = useMemo(() => computeLayout(w, h), [w, h])
 
-  const [openSlug, setOpenSlug] = useState<string | null>(slugFromHash)
+  const [openSlug, setOpenSlug] = useState<string | null>(slugFromPath)
   const [front, setFront] = useState<string | null>(null)
 
   const open = useMemo(() => (openSlug ? projectBySlug.get(openSlug) ?? null : null), [openSlug])
 
-  // the hash is the single shareable handle on the state machine
+  // the address bar is the single shareable handle on the state machine
   useEffect(() => {
-    const sync = () => setOpenSlug(slugFromHash())
-    window.addEventListener('hashchange', sync)
-    return () => window.removeEventListener('hashchange', sync)
+    const sync = () => setOpenSlug(slugFromPath())
+    window.addEventListener('popstate', sync)
+    return () => window.removeEventListener('popstate', sync)
   }, [])
 
-  const close = useCallback(() => {
-    setOpenSlug(null)
-    if (window.location.hash) {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search)
+  /** Moves both halves of the state at once: React's, and the browser's. */
+  const go = useCallback((slug: string | null) => {
+    setOpenSlug(slug)
+    if (window.location.pathname !== urlFor(slug).split('?')[0]) {
+      window.history.pushState(null, '', urlFor(slug))
     }
   }, [])
 
+  const close = useCallback(() => go(null), [go])
+
   const toggle = useCallback(
-    (slug: string) => {
-      if (slug === openSlug) {
-        close()
-        return
-      }
-      setOpenSlug(slug)
-      window.location.hash = slug
-    },
-    [openSlug, close],
+    (slug: string) => go(slug === openSlug ? null : slug),
+    [openSlug, go],
   )
 
   useEffect(() => {

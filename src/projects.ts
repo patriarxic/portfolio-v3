@@ -16,7 +16,7 @@ const ORDER = [
   'sales-offer',
   'tarot',
   'fitpass-venues',
-  'textures-atlas',
+  'thats-a-scan',
   'spinzy',
   'benefit-card',
   'cipher',

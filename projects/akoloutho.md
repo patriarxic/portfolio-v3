@@ -2,6 +2,7 @@
 title: Akoloutho tin Agogi
 slug: akoloutho
 year: 2025
+featured: true
 role: Front-end & UI/UX, for Servier
 categories: [product, dev]
 stack: [Next.js, Storyblok, Upstash Redis]

@@ -2,9 +2,12 @@
 title: Tarot
 slug: tarot
 year: 2026
+featured: true
 role: Design & build
 categories: [website, ui/ux]
 stack: [Next.js, Framer Motion, SCSS]
+links:
+  live: https://tarot.patriarxis.com
 ---
 A campaign game for Up Hellas that dresses a B2B lead form as a fortune telling.
 

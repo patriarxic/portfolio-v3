@@ -2,6 +2,7 @@
 title: Up Hellas
 slug: up-hellas
 year: 2025
+featured: true
 role: Web design & design systems
 categories: [brand, website]
 stack: [Webflow, Storybook, Dynamics 365]

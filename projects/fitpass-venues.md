@@ -5,6 +5,8 @@ year: 2026
 role: Web design & build
 categories: [website, dev]
 stack: [Next.js, Webflow DevLink, SCSS]
+links:
+  live: https://partners.fitpass.gr
 ---
 A venue directory for Fitpass, the Up Hellas fitness benefit — browse the participating gyms, drill into any one of them.
 

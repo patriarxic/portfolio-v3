@@ -11,6 +11,8 @@ export type Project = {
   categories: Category[]
   stack: string[]
   links: { live?: string }
+  /** Marked on the desk with a foil star. */
+  featured: boolean
   /** Body markdown, already rendered to HTML. */
   body: string
 }

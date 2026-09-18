@@ -5,6 +5,8 @@ year: 2026
 role: Design & build
 categories: [website, ui/ux]
 stack: [GSAP, Vanilla JS, Vite]
+links:
+  live: https://benefit-card.patriarxis.com
 ---
 A landing page for a FlexCar employee benefits card, told as a scroll story that hands off into a partner directory.
 

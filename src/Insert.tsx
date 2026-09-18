@@ -75,7 +75,14 @@ export default function Insert({ project, box, from, onClose }: InsertProps) {
 
       <header className="sheet-head">
         <h1>{project.title}</h1>
-        <span className="sheet-year">{project.year}</span>
+        <span className="sheet-year">
+          {project.featured && (
+            <span className="sheet-star" aria-hidden="true">
+              ★
+            </span>
+          )}
+          {project.year}
+        </span>
       </header>
       <p className="sheet-role">{project.role}</p>
 

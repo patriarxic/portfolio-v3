@@ -2,6 +2,7 @@
 title: Stratakis Lab
 slug: stratakis-lab
 year: 2024
+featured: true
 role: Lead front-end & UI/UX
 categories: [website, ui/ux]
 stack: [React, WordPress, Redux]

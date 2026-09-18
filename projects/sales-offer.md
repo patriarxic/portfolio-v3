@@ -2,9 +2,12 @@
 title: Sales Offer
 slug: sales-offer
 year: 2026
+featured: true
 role: Design & build
 categories: [product, dev]
 stack: [Next.js, pdf-lib, pdf.js]
+links:
+  live: https://sales-offer.patriarxis.com
 ---
 A personalised B2B offer portal: a prospect opens a tokenised link, reads their own pricing, and accepts or declines from any device.
 
